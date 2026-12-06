@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VPS Monitor server monitoring dashboard">
+    <title>VPS Monitor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="dashboard">
+
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-icon">V</div>
+                <div>
+                    <h1>VPS Monitor</h1>
+                    <p>Server Overview</p>
+                </div>
+            </div>
+
+            <div class="connection">
+                <span class="status-dot" id="status-dot"></span>
+                <span id="health-status">Connecting...</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="welcome">
+                <div>
+                    <p class="eyebrow">INFRASTRUCTURE MONITORING</p>
+                    <h2>Server Overview</h2>
+                    <p class="subtitle">
+                        Monitor your server's resources and health in real time.
+                    </p>
+                </div>
+                <div class="server-info">
+                    <span class="info-label">HOSTNAME</span>
+                    <strong id="hostname">Loading...</strong>
+                </div>
+            </section>
+
+            <section class="metrics-grid">
+
+                <article class="metric-card">
+                    <div class="metric-heading">
+                        <span>CPU Usage</span>
+                        <span class="metric-icon">CPU</span>
+                    </div>
+                    <div class="metric-value">
+                        <strong id="cpu-usage">--</strong>
+                        <span>%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="cpu-bar"></div>
+                    </div>
+                    <p class="metric-description" id="cpu-cores">Logical cores: --</p>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-heading">
+                        <span>Memory Usage</span>
+                        <span class="metric-icon">RAM</span>
+                    </div>
+                    <div class="metric-value">
+                        <strong id="memory-usage">--</strong>
+                        <span>%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="memory-bar"></div>
+                    </div>
+                    <p class="metric-description" id="memory-details">-- / --</p>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-heading">
+                        <span>Disk Usage</span>
+                        <span class="metric-icon">DISK</span>
+                    </div>
+                    <div class="metric-value">
+                        <strong id="disk-usage">--</strong>
+                        <span>%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="disk-bar"></div>
+                    </div>
+                    <p class="metric-description" id="disk-details">-- / --</p>
+                </article>
+
+                <article class="metric-card uptime-card">
+                    <div class="metric-heading">
+                        <span>Server Uptime</span>
+                        <span class="metric-icon">TIME</span>
+                    </div>
+                    <div class="uptime-value" id="uptime">Loading...</div>
+                    <p class="metric-description">Time since last system boot</p>
+                </article>
+
+            </section>
+
+            <section class="system-panel">
+                <div>
+                    <p class="eyebrow">SYSTEM STATUS</p>
+                    <h3>Application Health</h3>
+                    <p class="subtitle">Monitoring API availability</p>
+                </div>
+                <div class="health-indicator">
+                    <span class="status-dot" id="health-dot"></span>
+                    <strong id="health-label">Checking...</strong>
+                </div>
+            </section>
+
+            <footer>
+                <span>VPS Monitor · Version 0.1.0</span>
+                <span id="last-updated">Waiting for metrics...</span>
+            </footer>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

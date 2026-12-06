@@ -1,0 +1,9 @@
+services:
+  vps-monitor:
+    build: .
+    container_name: vps-monitor
+    ports:
+      - "8000:8000"
+    volumes:
+      - /etc/hostname:/etc/host_hostname:ro
+    restart: unless-stopped
